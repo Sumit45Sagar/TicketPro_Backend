@@ -1,0 +1,208 @@
+{
+  "users": [
+    {
+      "id": "user-admin-01",
+      "name": "Alice Admin",
+      "email": "admin@example.com",
+      "password": "$2b$10$EXAMPLEHASHforyourtestingpurposes123",
+      "phone": "9876543210",
+      "role": "admin",
+      "assignedQueues": []
+    },
+    {
+      "id": "user-supervisor-01",
+      "name": "Bob Supervisor",
+      "email": "supervisor@example.com",
+      "password": "$2b$10$EXAMPLEHASHforyourtestingpurposes123",
+      "phone": "9876543211",
+      "role": "supervisor",
+      "assignedQueues": ["queue-tech-01", "queue-billing-02"]
+    },
+    {
+      "id": "user-agent-01",
+      "name": "Charlie Agent",
+      "email": "agent.charlie@example.com",
+      "password": "$2b$10$EXAMPLEHASHforyourtestingpurposes123",
+      "phone": "9876543212",
+      "role": "agent",
+      "assignedQueues": ["queue-tech-01"]
+    },
+    {
+      "id": "user-agent-02",
+      "name": "Diana Agent",
+      "email": "agent.diana@example.com",
+      "password": "$2b$10$EXAMPLEHASHforyourtestingpurposes123",
+      "phone": "9876543213",
+      "role": "agent",
+      "assignedQueues": ["queue-billing-02"]
+    },
+    {
+      "id": "user-customer-01",
+      "name": "Eve Customer",
+      "email": "eve.customer@example.com",
+      "password": "$2b$10$EXAMPLEHASHforyourtestingpurposes123",
+      "phone": "8765432109",
+      "role": "customer",
+      "assignedQueues": []
+    },
+    {
+      "id": "user-customer-02",
+      "name": "Frank Customer",
+      "email": "frank.customer@example.com",
+      "password": "$2b$10$EXAMPLEHASHforyourtestingpurposes123",
+      "phone": "8765432108",
+      "role": "customer",
+      "assignedQueues": []
+    }
+  ],
+  "queues": [
+    {
+      "id": "queue-tech-01",
+      "name": "Technical Support",
+      "description": "For all technical issues, including software bugs and hardware problems.",
+      "agents": ["user-agent-01"],
+      "sla": {
+        "resolutionTimeHours": 24
+      }
+    },
+    {
+      "id": "queue-billing-02",
+      "name": "Billing & Payments",
+      "description": "Handles all inquiries related to invoices, payments, and subscriptions.",
+      "agents": ["user-agent-02"],
+      "sla": {
+        "resolutionTimeHours": 48
+      }
+    }
+  ],
+  "tickets": [
+    {
+      "id": "ticket-001",
+      "userId": "user-customer-01",
+      "queueId": "queue-tech-01",
+      "assigneeId": null,
+      "subject": "Cannot log into my account",
+      "description": "Every time I try to log in, I get an 'Invalid Credentials' error, even after resetting my password.",
+      "status": "open",
+      "priority": "high",
+      "createdAt": "2025-09-18T10:00:00.000Z",
+      "dueDate": "2025-09-19T10:00:00.000Z",
+      "slaBreached": false,
+      "messages": [],
+      "activityLog": [
+        {
+          "type": "created",
+          "description": "Ticket created",
+          "timestamp": "2025-09-18T10:00:00.000Z"
+        }
+      ],
+      "bpfStages": []
+    },
+    {
+      "id": "ticket-002",
+      "userId": "user-customer-02",
+      "queueId": "queue-billing-02",
+      "assigneeId": "user-agent-02",
+      "subject": "Incorrect amount on invoice #INV-2025-1234",
+      "description": "I was charged for the premium plan, but I am on the basic plan. Please correct the invoice.",
+      "status": "in-progress",
+      "priority": "medium",
+      "createdAt": "2025-09-17T14:30:00.000Z",
+      "dueDate": "2025-09-19T14:30:00.000Z",
+      "slaBreached": false,
+      "messages": [
+        {
+          "id": "msg-01",
+          "content": "Hi, I noticed a billing error on my latest invoice. Can you please look into it?",
+          "senderId": "user-customer-02",
+          "senderRole": "customer",
+          "timestamp": "2025-09-17T14:32:00.000Z"
+        },
+        {
+          "id": "msg-02",
+          "content": "Hello Frank, I'm Diana. I'm looking into your invoice now and will get back to you shortly.",
+          "senderId": "user-agent-02",
+          "senderRole": "agent",
+          "timestamp": "2025-09-17T16:05:00.000Z"
+        }
+      ],
+      "activityLog": [
+        {
+          "type": "created",
+          "description": "Ticket created",
+          "timestamp": "2025-09-17T14:30:00.000Z"
+        },
+        {
+          "type": "assignment",
+          "description": "Ticket assigned to agent.diana@example.com",
+          "timestamp": "2025-09-17T16:00:00.000Z"
+        },
+        {
+          "type": "message",
+          "description": "New message from customer",
+          "timestamp": "2025-09-17T14:32:00.000Z"
+        },
+        {
+          "type": "message",
+          "description": "New message from agent",
+          "timestamp": "2025-09-17T16:05:00.000Z"
+        }
+      ],
+      "bpfStages": [
+        {
+          "id": "bpf-stage-1",
+          "name": "Identify",
+          "status": "completed",
+          "completedAt": "2025-09-17T16:10:00.000Z"
+        },
+        {
+          "id": "bpf-stage-2",
+          "name": "Investigate",
+          "status": "active"
+        },
+        {
+          "id": "bpf-stage-3",
+          "name": "Resolve",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "ticket-003",
+      "userId": "user-customer-01",
+      "queueId": "queue-tech-01",
+      "assigneeId": "user-agent-01",
+      "subject": "Feature Request: Dark Mode",
+      "description": "The application is great, but a dark mode option would be much easier on the eyes.",
+      "status": "closed",
+      "priority": "low",
+      "createdAt": "2025-09-15T09:00:00.000Z",
+      "dueDate": "2025-09-16T09:00:00.000Z",
+      "slaBreached": false,
+      "messages": [],
+      "activityLog": [
+        {
+          "type": "created",
+          "description": "Ticket created",
+          "timestamp": "2025-09-15T09:00:00.000Z"
+        },
+        {
+          "type": "assignment",
+          "description": "Ticket assigned to agent.charlie@example.com",
+          "timestamp": "2025-09-15T09:30:00.000Z"
+        },
+        {
+          "type": "updated",
+          "description": "Ticket updated by supervisor@example.com",
+          "timestamp": "2025-09-15T11:00:00.000Z"
+        },
+        {
+          "type": "updated",
+          "description": "Ticket status changed to closed",
+          "timestamp": "2025-09-15T15:00:00.000Z"
+        }
+      ],
+      "bpfStages": []
+    }
+  ]
+}

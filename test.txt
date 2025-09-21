@@ -1,0 +1,124 @@
+[
+  {
+    "id": "user-1",
+    "name": "Alice Smith",
+    "email": "alice@example.com",
+    "password": "password123",
+    "phone": "1234567890",
+    "role": "customer"
+  },
+  {
+    "id": "user-2",
+    "name": "Bob Agent",
+    "email": "bob.agent@example.com",
+    "password": "password123",
+    "phone": "2345678901",
+    "role": "agent"
+  },
+  {
+    "id": "user-3",
+    "name": "Carol Supervisor",
+    "email": "carol.supervisor@example.com",
+    "password": "password123",
+    "phone": "3456789012",
+    "role": "supervisor"
+  },
+  {
+    "id": "user-4",
+    "name": "Dave Admin",
+    "email": "dave.admin@example.com",
+    "password": "password123",
+    "phone": "4567890123",
+    "role": "admin"
+  }
+]
+
+---
+
+[
+  {
+    "id": "ticket-1",
+    "userId": "user-1",
+    "assigneeId": "user-2",
+    "subject": "Cannot login",
+    "description": "I am unable to login to my account.",
+    "status": "waiting",
+    "priority": "high",
+    "category": "Technical Support",
+    "createdAt": "2025-09-18T09:00:00.000Z",
+    "messages": [
+      {
+        "id": "msg-1",
+        "content": "I am unable to login.",
+        "sender": "customer",
+        "timestamp": "2025-09-18T09:01:00.000Z"
+      },
+      {
+        "id": "msg-2",
+        "content": "We are looking into this.",
+        "sender": "agent",
+        "timestamp": "2025-09-18T09:05:00.000Z"
+      }
+    ],
+    "activityLog": [
+      {
+        "type": "created",
+        "description": "Ticket created",
+        "timestamp": "2025-09-18T09:00:00.000Z"
+      },
+      {
+        "type": "assignment",
+        "description": "Ticket assigned to agent bob.agent@example.com",
+        "timestamp": "2025-09-18T09:02:00.000Z"
+      }
+    ],
+    "childTickets": [],
+    "bpfStages": [
+      {
+        "id": "stage-1",
+        "name": "Initial Review",
+        "description": "Ticket received and under review.",
+        "status": "completed",
+        "completedAt": "2025-09-18T09:10:00.000Z",
+        "estimatedDuration": "10",
+        "actualDuration": "9"
+      }
+    ]
+  },
+  {
+    "id": "ticket-2",
+    "userId": "user-1",
+    "assigneeId": null,
+    "subject": "Billing issue",
+    "description": "Incorrect charge on my account.",
+    "status": "open",
+    "priority": "medium",
+    "category": "Billing",
+    "createdAt": "2025-09-18T10:00:00.000Z",
+    "messages": [],
+    "activityLog": [
+      {
+        "type": "created",
+        "description": "Ticket created",
+        "timestamp": "2025-09-18T10:00:00.000Z"
+      }
+    ],
+    "childTickets": [],
+    "bpfStages": []
+  }
+]
+
+---
+
+[
+  {
+    "id": "counter-1",
+    "name": "Counter 1",
+    "is_online": true
+  },
+  {
+    "id": "counter-2",
+    "name": "Counter 2",
+    "is_online": false
+  }
+]
